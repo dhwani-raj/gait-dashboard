@@ -1,15 +1,15 @@
 {
   "files": {
     "main.css": "/gait-dashboard/static/css/main.e6c13ad2.css",
-    "main.js": "/gait-dashboard/static/js/main.b60d12f5.js",
+    "main.js": "/gait-dashboard/static/js/main.d955a253.js",
     "static/js/453.86648ccc.chunk.js": "/gait-dashboard/static/js/453.86648ccc.chunk.js",
     "index.html": "/gait-dashboard/index.html",
     "main.e6c13ad2.css.map": "/gait-dashboard/static/css/main.e6c13ad2.css.map",
-    "main.b60d12f5.js.map": "/gait-dashboard/static/js/main.b60d12f5.js.map",
+    "main.d955a253.js.map": "/gait-dashboard/static/js/main.d955a253.js.map",
     "453.86648ccc.chunk.js.map": "/gait-dashboard/static/js/453.86648ccc.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.e6c13ad2.css",
-    "static/js/main.b60d12f5.js"
+    "static/js/main.d955a253.js"
   ]
 }
