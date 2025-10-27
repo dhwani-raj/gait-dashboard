@@ -9,6 +9,8 @@ const GaitAnalysisDashboard = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    console.log('React component mounted and ready');
+    
     // Setup message handler for Flutter WebView
     const handleMessage = (event) => {
       try {
@@ -28,38 +30,45 @@ const GaitAnalysisDashboard = () => {
     window.addEventListener('message', handleMessage);
     document.addEventListener('message', handleMessage); // For iOS
 
-    // Expose function for Flutter to call directly
+    // Expose function for Flutter to call directly - CRITICAL for data passing
     window.updateGaitData = (jsonData) => {
       try {
+        console.log('updateGaitData called with:', typeof jsonData);
         const parsedData = typeof jsonData === 'string' ? JSON.parse(jsonData) : jsonData;
-        console.log('Data updated via window.updateGaitData:', parsedData);
+        console.log('Data successfully parsed:', parsedData);
         setData(parsedData);
         setLoading(false);
         setError(null);
+        return 'SUCCESS';
       } catch (err) {
         console.error('Error in updateGaitData:', err);
-        setError('Failed to update data');
+        setError('Failed to update data: ' + err.message);
         setLoading(false);
+        return 'ERROR: ' + err.message;
       }
     };
 
     // Signal to Flutter that WebView is ready
-    window.onFlutterReady = () => {
+    const notifyFlutterReady = () => {
+      console.log('Notifying Flutter that WebView is ready');
       if (window.FlutterChannel) {
         window.FlutterChannel.postMessage('WEBVIEW_READY');
       }
     };
 
-    // Notify Flutter that WebView is ready
-    setTimeout(() => {
-      if (window.FlutterChannel) {
-        window.FlutterChannel.postMessage('WEBVIEW_READY');
-      }
-    }, 100);
+    // Notify immediately
+    notifyFlutterReady();
+    
+    // Also notify after a short delay (in case Flutter isn't listening yet)
+    setTimeout(notifyFlutterReady, 100);
+    setTimeout(notifyFlutterReady, 500);
+
+    console.log('window.updateGaitData is now available:', typeof window.updateGaitData);
 
     return () => {
       window.removeEventListener('message', handleMessage);
       document.removeEventListener('message', handleMessage);
+      delete window.updateGaitData;
     };
   }, []);
 
